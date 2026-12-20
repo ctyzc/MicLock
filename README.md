@@ -3,8 +3,8 @@
 Press **⌥M** anywhere on macOS to mute and unmute every microphone at once.
 Hold **⌥R** for push-to-talk: the mic is live only while the keys are held.
 
-A green 🎙 in the menu bar means the mic is **on**. A red crossed-out mic means all inputs are **muted**.
-A short sound confirms each switch (Tink = on, Pop = off).
+A white 🎙 in the menu bar means the mic is **on**. A red crossed-out mic means all inputs are **muted**.
+A short two-note chime confirms each switch: rising = on, falling = off.
 
 ## How it works
 
@@ -49,7 +49,8 @@ To start at login, tick **Запускать при входе** (start at login
 
 **⌥M** в любом приложении включает и выключает все микрофоны сразу.
 **Зажатый ⌥R** — рация: микрофон работает, только пока клавиши зажаты.
-Зелёный микрофон в строке меню — микрофон работает, красный перечёркнутый — все входы заглушены.
+Белый микрофон в строке меню — микрофон работает, красный перечёркнутый — все входы заглушены.
+Короткий двухтоновый сигнал: вверх — включён, вниз — выключен.
 
 Каждое устройство ввода глушится на уровне драйвера CoreAudio: mute и громкость 0 на всех каналах.
 Если программа поднимет громкость, через 0,5 с она снова станет нулевой. Новые микрофоны глушатся сразу.

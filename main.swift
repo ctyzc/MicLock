@@ -160,6 +160,36 @@ final class HotKeys {
     }
 }
 
+// MARK: - Sounds (synthesized two-note blips: rising = on, falling = off)
+
+enum Chime {
+    static let on  = make([659.25, 987.77])   // E5 -> B5
+    static let off = make([987.77, 659.25])   // B5 -> E5
+
+    static func make(_ notes: [Double]) -> NSSound {
+        let rate = 44100.0, noteLen = 0.085, step = 0.07
+        let total = Int(rate * (step * Double(notes.count - 1) + noteLen + 0.02))
+        var buf = [Double](repeating: 0, count: total)
+        for (i, f) in notes.enumerated() {
+            let start = Int(rate * step * Double(i))
+            for n in 0..<Int(rate * noteLen) where start + n < total {
+                let t = Double(n) / rate
+                let env = min(1, t / 0.004) * exp(-t * 38)              // soft click-free attack, quick decay
+                let wave = sin(2 * .pi * f * t) + 0.25 * sin(4 * .pi * f * t)
+                buf[start + n] += 0.32 * env * wave
+            }
+        }
+        var pcm = Data()
+        for x in buf { var v = Int16(max(-1, min(1, x)) * 32767).littleEndian; pcm.append(Data(bytes: &v, count: 2)) }
+        func u32(_ v: UInt32) -> Data { var x = v.littleEndian; return Data(bytes: &x, count: 4) }
+        func u16(_ v: UInt16) -> Data { var x = v.littleEndian; return Data(bytes: &x, count: 2) }
+        var wav = Data("RIFF".utf8); wav += u32(UInt32(36 + pcm.count)); wav += Data("WAVEfmt ".utf8)
+        wav += u32(16) + u16(1) + u16(1) + u32(44100) + u32(88200) + u16(2) + u16(16)
+        wav += Data("data".utf8) + u32(UInt32(pcm.count)) + pcm
+        return NSSound(data: wav)!
+    }
+}
+
 // MARK: - App
 
 enum Mode: String { case open, blocked }
@@ -208,10 +238,14 @@ final class App: NSObject, NSApplicationDelegate {
 
     func apply(sound: Bool) {
         if micLive { blocker.unblockAll(); unblockable = [] } else { unblockable = blocker.blockAll() }
-        if sound && sounds { NSSound(named: micLive ? "Tink" : "Pop")?.play() }
+        if sound && sounds { (micLive ? Chime.on : Chime.off).stop(); (micLive ? Chime.on : Chime.off).play() }
         let name = micLive ? "mic.fill" : "mic.slash.fill"
         let img = NSImage(systemSymbolName: name, accessibilityDescription: nil)
-        item.button?.image = img?.withSymbolConfiguration(.init(paletteColors: [micLive ? .systemGreen : .systemRed]))
+        if micLive {
+            img?.isTemplate = true; item.button?.image = img        // white in the menu bar, like system icons
+        } else {
+            item.button?.image = img?.withSymbolConfiguration(.init(paletteColors: [.systemRed]))
+        }
         buildMenu()
     }
 

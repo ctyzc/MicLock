@@ -32,18 +32,33 @@ No Accessibility or Input Monitoring permission needed.
 
 ## Install
 
+Open Terminal and run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ctyzc/MicLock/main/install.sh | bash
+```
+
+The installer downloads the latest release into `~/Applications/MicLock.app`, starts it and turns on start at login.
+No Xcode needed. Works on macOS 13+ (Apple Silicon and Intel).
+
+You can also download `MicLock.zip` from [Releases](https://github.com/ctyzc/MicLock/releases/latest).
+The app isn't notarized by Apple, so the first time macOS blocks it:
+open System Settings → Privacy & Security and click **Open Anyway**.
+
+## Uninstall
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ctyzc/MicLock/main/uninstall.sh | bash
+```
+
+This quits MicLock (microphones come back on), removes the app and its settings.
+
+## Build from source
+
 Needs Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
-./build.sh
-cp -R MicLock.app ~/Applications/
-open ~/Applications/MicLock.app
-```
-
-To start at login, tick **Запускать при входе** (start at login) in the menu, or run:
-
-```bash
-~/Applications/MicLock.app/Contents/MacOS/MicLock --login-on
+./build.sh   # → MicLock.app (universal) and MicLock.zip
 ```
 
 ## Notes
@@ -65,15 +80,22 @@ To start at login, tick **Запускать при входе** (start at login
 Если программа поднимет громкость, через 0,5 с она снова станет нулевой. Новые микрофоны глушатся сразу.
 При выходе исходная громкость возвращается.
 
-Сборка и установка:
+Установка (Xcode не нужен, macOS 13+, Apple Silicon и Intel):
 
 ```bash
-./build.sh
-cp -R MicLock.app ~/Applications/
-open ~/Applications/MicLock.app
+curl -fsSL https://raw.githubusercontent.com/ctyzc/MicLock/main/install.sh | bash
 ```
 
-Автозапуск — пункт «Запускать при входе» в меню.
+Удаление (заодно включит микрофоны обратно):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ctyzc/MicLock/main/uninstall.sh | bash
+```
+
+Если скачать `MicLock.zip` из Releases через браузер, при первом запуске macOS его заблокирует:
+Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».
+
+Установщик сам включает автозапуск; выключить можно пунктом «Запускать при входе» в меню.
 
 **Настройки** (пункт в меню, ⌘, при открытом меню или повторный запуск приложения из Finder):
 

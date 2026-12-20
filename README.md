@@ -2,9 +2,19 @@
 
 Press **⌥M** anywhere on macOS to mute and unmute every microphone at once.
 Hold **⌥R** for push-to-talk: the mic is live only while the keys are held.
+Both shortcuts can be changed in Settings.
 
 A white 🎙 in the menu bar means the mic is **on**. A red crossed-out mic means all inputs are **muted**.
-A short two-note chime confirms each switch: rising = on, falling = off.
+A short chime confirms each switch: rising = on, falling = off.
+
+## Settings
+
+Open **Настройки…** (Settings) from the menu, press ⌘, while the menu is open, or open the app again from Finder.
+
+- **Shortcuts:** click a shortcut, then press the new combo (Esc cancels). It needs ⌃, ⌥ or ⌘, or an F-key.
+  MicLock refuses a combo that is already taken by macOS or another app. **Сбросить клавиши** restores ⌥M / ⌥R.
+- **Sound:** Чайм, Высокий, Низкий, Аккорд, Капля, Щелчок (all synthesized), Системный (macOS Tink / Pop) or none.
+  **▶︎ Послушать** plays the on and off sounds.
 
 ## How it works
 
@@ -38,8 +48,7 @@ To start at login, tick **Запускать при входе** (start at login
 
 ## Notes
 
-- ⌥M and ⌥R are taken system-wide while the app runs, so they no longer type µ and ®.
-  To use other shortcuts, change `kVK_ANSI_M` / `kVK_ANSI_R` / `optionKey` in `main.swift` and rebuild.
+- The shortcuts are taken system-wide while the app runs: with the defaults, ⌥M and ⌥R no longer type µ and ®.
 - This is a driver-level mute, not a hardware disconnect: no app can physically power off the mic.
   On Apple Silicon MacBooks the mic is cut in hardware only when the lid is closed.
 
@@ -50,7 +59,7 @@ To start at login, tick **Запускать при входе** (start at login
 **⌥M** в любом приложении включает и выключает все микрофоны сразу.
 **Зажатый ⌥R** — рация: микрофон работает, только пока клавиши зажаты.
 Белый микрофон в строке меню — микрофон работает, красный перечёркнутый — все входы заглушены.
-Короткий двухтоновый сигнал: вверх — включён, вниз — выключен.
+Короткий сигнал: вверх — включён, вниз — выключен.
 
 Каждое устройство ввода глушится на уровне драйвера CoreAudio: mute и громкость 0 на всех каналах.
 Если программа поднимет громкость, через 0,5 с она снова станет нулевой. Новые микрофоны глушатся сразу.
@@ -66,5 +75,11 @@ open ~/Applications/MicLock.app
 
 Автозапуск — пункт «Запускать при входе» в меню.
 
-⌥M и ⌥R заняты во всей системе, поэтому символы µ и ® через них больше не набираются.
+**Настройки** (пункт в меню, ⌘, при открытом меню или повторный запуск приложения из Finder):
+
+- **Клавиши:** нажми на сочетание, потом новое (Esc — отмена). Нужен ⌃, ⌥ или ⌘, либо клавиша F1–F20.
+  Занятое системой или другой программой сочетание не примется. «Сбросить клавиши» возвращает ⌥M / ⌥R.
+- **Звук:** Чайм, Высокий, Низкий, Аккорд, Капля, Щелчок, Системный или без звука. «▶︎ Послушать» проигрывает оба сигнала.
+
+Сочетания заняты во всей системе: со стандартными ⌥M и ⌥R символы µ и ® больше не набираются.
 Микрофоны без регулятора у драйвера (например, микрофон iPhone через Continuity) заглушить нельзя — в меню они помечены ⚠️.

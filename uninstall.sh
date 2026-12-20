@@ -13,4 +13,5 @@ if [ -d "$APP" ]; then
   rm -rf "$APP"
 fi
 defaults delete local.miclock 2>/dev/null || true
+rm -f "$HOME/Library/Preferences/local.miclock.plist"
 echo "MicLock removed."
